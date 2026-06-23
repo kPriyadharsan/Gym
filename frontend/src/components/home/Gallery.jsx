@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInUp } from '@/utils/animations';
+import ImageLoader from '@/components/common/ImageLoader';
 
 const Gallery = () => {
   const items = [
@@ -64,10 +65,11 @@ const Gallery = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 opacity-70 group-hover:opacity-90 group-hover:bg-primary/10 transition-all duration-500" />
               
               {/* Image */}
-              <img 
+              <ImageLoader 
                 src={item.image} 
                 alt={item.title} 
-                className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[800ms]"
+                aspect="aspect-[3/4]"
+                className="w-full grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[800ms]"
               />
 
               {/* Card Text Content */}

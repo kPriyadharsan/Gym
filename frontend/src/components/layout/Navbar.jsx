@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Dumbbell, ArrowRight } from 'lucide-react';
+import { Menu, X, Dumbbell, ArrowRight, Sun, Moon } from 'lucide-react';
 import { useUI } from '@/context/UIContext';
 import Button from '../common/Button';
 
 const Navbar = () => {
-  const { mobileMenuOpen, setMobileMenuOpen, openBookingModal, isScrolled } = useUI();
+  const { mobileMenuOpen, setMobileMenuOpen, openBookingModal, isScrolled, theme, toggleTheme } = useUI();
   const location = useLocation();
 
   const navLinks = [
@@ -94,8 +94,16 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Desktop CTA Button */}
-        <div className="hidden md:block">
+        {/* Desktop CTA & Theme Switches */}
+        <div className="hidden md:flex items-center gap-4">
+          <button 
+            onClick={toggleTheme}
+            className="w-9 h-9 border border-border-dark flex items-center justify-center text-text-light hover:text-primary hover:border-primary transition-colors cursor-pointer"
+            aria-label="Toggle theme mode"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          
           <Button 
             variant="primary" 
             size="sm"
@@ -106,14 +114,25 @@ const Navbar = () => {
           </Button>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-white hover:text-primary transition-colors focus:outline-none cursor-pointer"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Buttons Area */}
+        <div className="flex items-center gap-3 md:hidden">
+          <button 
+            onClick={toggleTheme}
+            className="w-9 h-9 border border-border-dark flex items-center justify-center text-text-light hover:text-primary hover:border-primary transition-colors cursor-pointer"
+            aria-label="Toggle theme mode"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          {/* Mobile Hamburger Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="text-white hover:text-primary transition-colors focus:outline-none cursor-pointer"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer Menu */}

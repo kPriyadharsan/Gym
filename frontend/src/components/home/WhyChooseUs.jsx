@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'react-router-dom';
-import { motion as motionElement } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Check, Shield, Activity, Zap, Layers } from 'lucide-react';
 import { staggerContainer, fadeInUp, fadeInLeft } from '@/utils/animations';
 import trainerImg from '@/assets/trainer_focus.png';
+import ImageLoader from '@/components/common/ImageLoader';
 
 const WhyChooseUs = () => {
   const cards = [
@@ -42,7 +42,7 @@ const WhyChooseUs = () => {
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
         {/* Left Column: Stylized Profile Image */}
-        <motionElement.div
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -51,11 +51,12 @@ const WhyChooseUs = () => {
         >
           <div className="absolute inset-0 bg-primary/10 translate-x-3 translate-y-3 -z-10 border border-primary transition-transform duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
           <div className="overflow-hidden border border-border-dark relative">
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60" />
-            <img 
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-20 opacity-60 pointer-events-none" />
+            <ImageLoader 
               src={trainerImg} 
               alt="Elite training coach at Gym V1" 
-              className="w-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-[800ms] aspect-[4/5] scale-100 group-hover:scale-105"
+              aspect="aspect-[4/5]"
+              className="w-full grayscale hover:grayscale-0 transition-all duration-700"
             />
           </div>
           
@@ -66,36 +67,36 @@ const WhyChooseUs = () => {
               "The dark aesthetics and high-performance equipment instantly push you into a focused flow state."
             </p>
           </div>
-        </motionElement.div>
+        </motion.div>
 
         {/* Right Column: Copy & Grid Features */}
         <div className="lg:col-span-7 space-y-12">
-          <motionElement.div
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="space-y-6"
           >
-            <motionElement.div variants={fadeInUp} className="text-primary font-display font-extrabold text-sm uppercase tracking-widest pl-3 border-l-2 border-primary">
+            <motion.div variants={fadeInUp} className="text-primary font-display font-extrabold text-sm uppercase tracking-widest pl-3 border-l-2 border-primary">
               THE PLATFORM
-            </motionElement.div>
-            <motionElement.h2 
+            </motion.div>
+            <motion.h2 
               variants={fadeInUp}
               className="font-display font-black text-4xl md:text-5xl uppercase tracking-tight text-white"
             >
               WE BUILD THE ATHLETES OF <span className="text-primary italic">TOMORROW</span>
-            </motionElement.h2>
-            <motionElement.p 
+            </motion.h2>
+            <motion.p 
               variants={fadeInUp}
               className="text-text-muted text-sm md:text-base leading-relaxed font-sans"
             >
               Gym V1 is a high-performance ecosystem designed for physical evolution, luxury training aesthetics, and state-of-the-art conditioning. We combine raw discipline with scientific biomechanical support.
-            </motionElement.p>
-          </motionElement.div>
+            </motion.p>
+          </motion.div>
 
           {/* Feature Cards Grid */}
-          <motionElement.div
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -103,7 +104,7 @@ const WhyChooseUs = () => {
             className="grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
             {cards.map((card) => (
-              <motionElement.div
+              <motion.div
                 key={card.id}
                 variants={fadeInUp}
                 whileHover={{ y: -4, borderColor: 'var(--color-primary)' }}
@@ -119,9 +120,9 @@ const WhyChooseUs = () => {
                 <p className="text-[11px] text-text-muted leading-relaxed font-sans">
                   {card.desc}
                 </p>
-              </motionElement.div>
+              </motion.div>
             ))}
-          </motionElement.div>
+          </motion.div>
         </div>
       </div>
     </section>

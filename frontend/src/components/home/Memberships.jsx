@@ -6,7 +6,7 @@ import { useUI } from '@/context/UIContext';
 import Button from '../common/Button';
 
 const Memberships = () => {
-  const { openBookingModal } = useUI();
+  const { openInquiryModal } = useUI();
   const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' or 'annual'
 
   const plans = [
@@ -161,7 +161,7 @@ const Memberships = () => {
                 <Button 
                   variant={plan.popular ? 'primary' : 'outlineRed'}
                   size="full"
-                  onClick={() => openBookingModal(plan.id)}
+                  onClick={() => openInquiryModal(plan.id)}
                 >
                   CLAIM YOUR SLOT
                 </Button>

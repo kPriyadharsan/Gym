@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInUp } from '@/utils/animations';
+import ImageLoader from '@/components/common/ImageLoader';
 
 const Trainers = () => {
   const trainers = [
@@ -59,11 +60,12 @@ const Trainers = () => {
             >
               {/* Trainer Image Container with Hover zoom */}
               <div className="relative aspect-[4/5] overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent z-10 opacity-70 group-hover:opacity-80 transition-opacity duration-300" />
-                <img 
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent z-20 opacity-70 group-hover:opacity-80 transition-opacity duration-300 pointer-events-none" />
+                <ImageLoader 
                   src={trainer.image} 
                   alt={trainer.name} 
-                  className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[700ms]"
+                  aspect="aspect-[4/5]"
+                  className="w-full grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[700ms]"
                 />
                 
                 {/* Floating Social Icons */}

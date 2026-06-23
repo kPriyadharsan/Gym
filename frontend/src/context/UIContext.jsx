@@ -5,8 +5,14 @@ const UIContext = createContext(undefined);
 export const UIProvider = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    // Default to dark mode for cinematic gym experience
+    const saved = localStorage.getItem('gym-v1-theme');
+    return saved || 'dark';
+  });
 
   // Monitor scroll height to trigger navigation styles
   useEffect(() => {
@@ -22,6 +28,14 @@ export const UIProvider = ({ children }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Sync theme class on HTML element
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    localStorage.setItem('gym-v1-theme', theme);
+  }, [theme]);
+
   const openBookingModal = (planName = null) => {
     setSelectedPlan(planName);
     setBookingModalOpen(true);
@@ -32,6 +46,20 @@ export const UIProvider = ({ children }) => {
     setSelectedPlan(null);
   };
 
+  const openInquiryModal = (planName = null) => {
+    setSelectedPlan(planName);
+    setInquiryModalOpen(true);
+  };
+
+  const closeInquiryModal = () => {
+    setInquiryModalOpen(false);
+    setSelectedPlan(null);
+  };
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <UIContext.Provider
       value={{
@@ -40,8 +68,13 @@ export const UIProvider = ({ children }) => {
         bookingModalOpen,
         openBookingModal,
         closeBookingModal,
+        inquiryModalOpen,
+        openInquiryModal,
+        closeInquiryModal,
         selectedPlan,
         isScrolled,
+        theme,
+        toggleTheme,
       }}
     >
       {children}

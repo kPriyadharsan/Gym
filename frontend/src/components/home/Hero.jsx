@@ -1,11 +1,44 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { Flame, Trophy, Users, Shield, ArrowRight } from 'lucide-react';
 import { staggerContainer, fadeInUp, fadeInRight } from '@/utils/animations';
 import { useUI } from '@/context/UIContext';
+import { useAnimateCounter } from '@/hooks/useAnimateCounter';
 import Button from '../common/Button';
 import heroBg from '@/assets/hero_gym_dark.png';
+
+const AnimatedStat = ({ value, label, icon }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  
+  // Extract digits for the counter trigger and preserve suffix
+  const numericPart = parseInt(value.replace(/[^0-9]/g, ''), 10) || 0;
+  const suffix = value.replace(/[0-9]/g, '');
+
+  const animatedValue = useAnimateCounter(numericPart, 1.8, isInView);
+
+  return (
+    <motion.div 
+      ref={ref}
+      whileHover={{ x: 6, borderColor: 'var(--color-primary)' }}
+      transition={{ duration: 0.3 }}
+      className="glassmorphism p-5 border border-border-dark flex items-center gap-4 group transition-colors duration-300"
+    >
+      <div className="w-12 h-12 rounded-none bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary transition-all duration-300">
+        {icon}
+      </div>
+      <div>
+        <div className="font-display font-black text-2xl text-white group-hover:text-primary transition-colors">
+          {animatedValue}{suffix}
+        </div>
+        <div className="text-[10px] uppercase tracking-wider text-text-muted">
+          {label}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const Hero = () => {
   const { openBookingModal } = useUI();
@@ -102,7 +135,7 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Floating Stat Cards */}
+        {/* Right Column: Floating Stat Cards with animated counters */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -110,25 +143,13 @@ const Hero = () => {
           variants={fadeInRight}
           className="w-full lg:w-auto flex flex-col gap-4 max-w-sm mx-auto lg:mx-0"
         >
-          {stats.map((stat, idx) => (
-            <motion.div 
+          {stats.map((stat) => (
+            <AnimatedStat
               key={stat.id}
-              whileHover={{ x: 6, borderColor: 'var(--color-primary)' }}
-              transition={{ duration: 0.3 }}
-              className="glassmorphism p-5 border border-border-dark flex items-center gap-4 group transition-colors duration-300"
-            >
-              <div className="w-12 h-12 rounded-none bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary transition-all duration-300">
-                {stat.icon}
-              </div>
-              <div>
-                <div className="font-display font-black text-2xl text-white group-hover:text-primary transition-colors">
-                  {stat.value}
-                </div>
-                <div className="text-[10px] uppercase tracking-wider text-text-muted">
-                  {stat.label}
-                </div>
-              </div>
-            </motion.div>
+              value={stat.value}
+              label={stat.label}
+              icon={stat.icon}
+            />
           ))}
         </motion.div>
       </div>
